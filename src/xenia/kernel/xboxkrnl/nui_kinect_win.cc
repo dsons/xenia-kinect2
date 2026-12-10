@@ -215,6 +215,14 @@ struct KinectCamera::Impl {
     // after its driver changed) can stay silent; open it again.
     constexpr auto kStallTimeout = std::chrono::seconds(6);
     auto last_frame = count_start;
+    // A Kinect 2 whose USB transfers keep failing can still deliver an odd
+    // frame now and then, which never trips the timeout above but leaves the
+    // game with a frozen player. Fewer than kSlowFrames frames in a
+    // kSlowWindow after streaming started counts as stalled too.
+    constexpr auto kSlowWindow = std::chrono::seconds(5);
+    constexpr uint32_t kSlowFrames = 15;
+    uint32_t window_frames = 0;
+    auto window_start = count_start;
     // For the log: time to the first frame, then frames per minute.
     auto opened = count_start;
     bool first_frame = true;
@@ -232,7 +240,18 @@ struct KinectCamera::Impl {
       }
       const bool stalled =
           result == kRuntimeTimeout && now - last_frame >= kStallTimeout;
-      if (result == kRuntimeTimeout && !stalled) {
+      bool slow = false;
+      if (!first_frame && now - window_start >= kSlowWindow) {
+        slow = !stalled && window_frames < kSlowFrames;
+        if (slow) {
+          XELOGW("Kinect: only {} frames in {} s, reconnecting", window_frames,
+                 kSlowWindow.count());
+          result = kRuntimeTimeout;
+        }
+        window_frames = 0;
+        window_start = now;
+      }
+      if (result == kRuntimeTimeout && !stalled && !slow) {
         continue;
       }
       if (result != kRuntimeOk) {
@@ -240,7 +259,9 @@ struct KinectCamera::Impl {
         // seconds.
         if (!reported_loss) {
           reported_loss = true;
-          if (stalled) {
+          if (slow) {
+            // Already logged with the frame count.
+          } else if (stalled) {
             XELOGW("Kinect: no frames for {} s, reconnecting",
                    kStallTimeout.count());
           } else {
@@ -266,10 +287,13 @@ struct KinectCamera::Impl {
       }
       ++counted;
       last_frame = now;
+      ++window_frames;
       if (first_frame) {
         first_frame = false;
         minute_frames = 0;
         minute_start = now;
+        window_frames = 0;
+        window_start = now;
         XELOGI(
             "Kinect: first frame {} ms after opening",
             std::chrono::duration_cast<std::chrono::milliseconds>(now - opened)

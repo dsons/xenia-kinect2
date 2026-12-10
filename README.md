@@ -106,6 +106,7 @@ Next time, just double-click `xenia_canary.exe` and play.
 | A game says to connect a Kinect | Open **HID > Kinect...** and fix what it says, then restart the game. |
 | A game doesn't notice you, or doesn't take your moves | Open **HID > Kinect...** and move or adjust until it says "Good position" ([step 3](#3-get-in-a-good-position)). |
 | The picture is choppy (Kinect for Xbox One) | Try another USB 3.0 port, ideally one on the back of the computer. |
+| Your shadow or player stops moving in the middle of a game | The Kinect's connection broke down. Xenia reconnects it by itself within a few seconds. If it happens often, try another USB 3.0 port and [report it](https://github.com/dsons/xenia-kinect2/issues/new/choose) with `xenia.log`. |
 | Voice commands don't work | In the Kinect window, check the microphone level moves when you speak. A Kinect for Xbox 360's microphone can't be used; pick a headset or webcam microphone instead. |
 | Windows asks if Xenia may use the network | Click **Cancel**. Kinect games don't need it. |
 | Other Kinect software stopped working | Double-click `Restore-Kinect.cmd` in the `kinect` folder. To play here again, click **Set up Kinect driver** in the Kinect window. |

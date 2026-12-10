@@ -171,6 +171,12 @@ The picture is choppy or keeps stopping (Kinect for Xbox One)
   Try a different USB 3.0 port, ideally one on the back of the PC. Some USB
   ports cannot keep up with this Kinect.
 
+Your shadow or player stops moving in the middle of a game
+  The Kinect's connection broke down. Xenia notices within a few seconds and
+  reconnects the Kinect by itself; keep still until you move again. If it
+  happens often, see "The picture is choppy" above, and please report it with
+  xenia.log.
+
 Voice commands do not work
   Open HID > Kinect... and check the microphone level moves when you speak.
   A Kinect for Xbox One's own microphone is used automatically. The Kinect

@@ -86,7 +86,9 @@ adapter), so the log records them in detail:
   informational messages (devices found, firmware, interfaces), then only
   warnings and errors. A failed open logs the devices again.
 - Streaming logs the time to the first frame, the frames per minute, and any
-  reconnect.
+  reconnect. A sensor reconnects when it sends no frame for 6 s, or fewer than
+  15 frames in 5 s once it has been streaming (a Kinect 2 whose USB transfers
+  keep failing still lets an odd frame through).
 - The Kinect window logs device changes, Retry, sensor changes and the driver
   setup's exit code.
 - `kinect\Setup-Kinect.ps1` appends to `kinect\Setup-Kinect.log`: Windows,
