@@ -88,7 +88,12 @@ adapter), so the log records them in detail:
 - Streaming logs the time to the first frame, the frames per minute, and any
   reconnect. A sensor reconnects when it sends no frame for 6 s, or fewer than
   15 frames in 5 s once it has been streaming (a Kinect 2 whose USB transfers
-  keep failing still lets an odd frame through).
+  keep failing still lets an odd frame through). Both checks rely on each read
+  returning within its timeout: libfreenect2 built with its own threading
+  (tinythread, the default without `ENABLE_CXX11`) ignores the timeout of
+  `SyncMultiFrameListener::waitForNewFrame(frames, ms)`, so the runtime polls
+  `hasNewFrame()` instead and a stalled Kinect 2 can no longer block a read
+  forever.
 - The Kinect window logs device changes, Retry, sensor changes and the driver
   setup's exit code.
 - `kinect\Setup-Kinect.ps1` appends to `kinect\Setup-Kinect.log`: Windows,

@@ -244,6 +244,24 @@ class Freenect2Logger : public libfreenect2::Logger {
   }
 };
 
+// Waits up to timeout_ms for a frame. libfreenect2 built without C++11
+// threading ignores the timeout of waitForNewFrame(frames, milliseconds) and
+// waits forever, which would hide a stalled sensor from the caller's
+// reconnect logic; so poll hasNewFrame() and take the frame once it is there.
+bool WaitForFrame(libfreenect2::SyncMultiFrameListener* listener,
+                  libfreenect2::FrameMap* frames, int timeout_ms) {
+  const auto deadline =
+      std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout_ms);
+  while (!listener->hasNewFrame()) {
+    if (std::chrono::steady_clock::now() >= deadline) {
+      return false;
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+  }
+  listener->waitForNewFrame(*frames);
+  return true;
+}
+
 void SetLeds(libfreenect2::Freenect2Device* device, uint16_t level) {
   for (uint16_t id = 0; id < 2; ++id) {
     libfreenect2::LedSettings led = {};
@@ -309,7 +327,7 @@ class Kinect2Sensor final : public Sensor {
 
   int Read(uint8_t* rgb, uint16_t* depth, int timeout_ms) override {
     libfreenect2::FrameMap frames;
-    if (!depth_listener_->waitForNewFrame(frames, timeout_ms)) {
+    if (!WaitForFrame(depth_listener_.get(), &frames, timeout_ms)) {
       return XK_TIMEOUT;
     }
     if (!UpdateColor(timeout_ms)) {
@@ -334,8 +352,8 @@ class Kinect2Sensor final : public Sensor {
       return true;
     }
     libfreenect2::FrameMap frames;
-    if (!color_listener_->waitForNewFrame(frames,
-                                          have_color_ ? 0 : timeout_ms)) {
+    if (!WaitForFrame(color_listener_.get(), &frames,
+                      have_color_ ? 0 : timeout_ms)) {
       return have_color_;
     }
     std::memcpy(color_.data, frames[libfreenect2::Frame::Color]->data,
