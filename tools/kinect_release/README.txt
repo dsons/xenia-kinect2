@@ -236,6 +236,10 @@ two game fixes (in the patches folder) are applied automatically.
 If you get further in one of these, or another game works, please say so at
 github.com/dsons/xenia-kinect2/issues.
 
+Xbox avatars do not appear in games yet: Xenia itself (the official Xenia
+Canary too) cannot draw Xbox 360 avatars, so a game that shows your avatar
+plays without it. This is not caused by the Kinect or by your setup.
+
 Other Kinect games may work too. Settings for a game go in the config
 folder, in a file named after the game's title ID (Xenia shows it in its
 window title), for example 4D5308ED.config.toml for Kinect Adventures. Copy

@@ -150,6 +150,11 @@ Other Kinect games may work too. If you get further in one of these, or another
 game works, please [tell us](https://github.com/dsons/xenia-kinect2/issues/new/choose).
 Settings these games need are included and applied automatically.
 
+**Xbox avatars don't appear in games yet.** Xenia itself (the official Xenia
+Canary too) can't draw Xbox 360 avatars, so a game that shows your avatar plays
+without it. This is not caused by the Kinect and is not a problem with your
+setup.
+
 ## Your own games only
 
 This project is for **preserving and playing Xbox 360 Kinect games you own**,
