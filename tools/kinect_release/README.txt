@@ -233,6 +233,9 @@ two game fixes (in the patches folder) are applied automatically.
     Just Dance 4               reaches dancer selection; needs the Kinect to see
                                you head to feet (see PLAYING TIPS)
 
+  Not working yet:
+    Kung-Fu High Impact        starts, but does not see the player
+
 If you get further in one of these, or another game works, please say so at
 github.com/dsons/xenia-kinect2/issues.
 

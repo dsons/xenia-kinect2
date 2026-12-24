@@ -145,6 +145,7 @@ more.
 | Disney Fantasia: Music Evolved | Reaches its start screen; not tried further yet |
 | Child of Eden | Reaches its start screen; not tried further yet |
 | Kinect Party | Reaches its start screen; not tried further yet |
+| Kung-Fu High Impact | Not working yet: starts, but doesn't see the player ([#5](https://github.com/dsons/xenia-kinect2/issues/5)) |
 
 Other Kinect games may work too. If you get further in one of these, or another
 game works, please [tell us](https://github.com/dsons/xenia-kinect2/issues/new/choose).
