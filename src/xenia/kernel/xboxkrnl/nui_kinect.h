@@ -47,6 +47,9 @@ KinectHardware DetectKinectHardware();
 void LogKinectReport();
 // Only the Kinect USB devices.
 void LogKinectDevices();
+// True when Xenia's folder path is so long that Windows cannot open the files
+// in it (the kinect runtime, game patches, the configuration).
+bool XeniaFolderPathTooLong();
 
 // A Kinect sensor on the host standing in for the Xbox 360 Kinect: a Kinect
 // for Xbox 360 / Kinect for Windows v1 (frames used as they are), or a Kinect
@@ -136,6 +139,7 @@ class KinectMicrophones {
 inline KinectHardware DetectKinectHardware() { return {}; }
 inline void LogKinectReport() {}
 inline void LogKinectDevices() {}
+inline bool XeniaFolderPathTooLong() { return false; }
 inline KinectCamera* KinectCamera::Get() {
   static KinectCamera camera;
   return &camera;

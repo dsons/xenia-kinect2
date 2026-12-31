@@ -153,4 +153,5 @@ let Xenia through its firewall.
 
 Kinect titles also need `readback_resolve = "full"` and
 `readback_memexport = true`; the per-title files in
-`tools/kinect_release/config` set these.
+`tools/kinect_release/config` set these. With `"fast"` or `"none"` the camera
+keeps streaming but the games track no skeleton.

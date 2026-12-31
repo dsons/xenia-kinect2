@@ -50,7 +50,8 @@ You only do this once.
    ([this link](https://github.com/dsons/xenia-kinect2/releases/latest/download/xenia-kinect2-windows-x64.zip)).
 2. **Unzip it:** right-click the downloaded file, choose **Extract All...**, then
    **Extract**. Put the folder somewhere easy to find, like your Desktop. Don't
-   run anything from inside the zip.
+   run anything from inside the zip, and don't bury the folder many folders deep:
+   Windows can't open files whose full location is very long.
 3. **Plug in the Kinect:** its adapter into the wall, and the adapter's USB plug
    straight into your computer (not into a USB hub). A light on the Kinect or the
    adapter comes on.
@@ -109,6 +110,7 @@ Next time, just double-click `xenia_canary.exe` and play.
 | Your shadow or player stops moving in the middle of a game | The Kinect's connection broke down. Xenia reconnects it by itself within a few seconds. If it happens often, try another USB 3.0 port and [report it](https://github.com/dsons/xenia-kinect2/issues/new/choose) with `xenia.log`. |
 | Voice commands don't work | In the Kinect window, check the microphone level moves when you speak. A Kinect for Xbox 360's microphone can't be used; pick a headset or webcam microphone instead. |
 | Windows asks if Xenia may use the network | Click **Cancel**. Kinect games don't need it. |
+| Xenia says **the path to the Xenia folder is too long** | Close Xenia, move the whole folder somewhere short (for example `C:\Games\xenia-kinect2`), and start it again. |
 | Other Kinect software stopped working | Double-click `Restore-Kinect.cmd` in the `kinect` folder. To play here again, click **Set up Kinect driver** in the Kinect window. |
 
 **Still stuck? Please tell us**, even if you're not sure it's a bug:
@@ -225,7 +227,8 @@ The only driver needed is Microsoft's WinUSB driver, which is part of Windows.
 The **Set up Kinect driver** button runs `kinect\Setup-Kinect.cmd`, which tells
 Windows to use WinUSB for the Kinect (the Kinect for Xbox 360's camera and motor,
 the Kinect for Xbox One's sensor). The Kinect for Windows SDK, the Kinect Runtime
-and Zadig are not used. `kinect\Restore-Kinect.cmd` undoes it. If Windows Update
+and Zadig are not used, and it works with Windows' **Memory Integrity** (Core
+isolation) switched on. `kinect\Restore-Kinect.cmd` undoes it. If Windows Update
 or Microsoft's Kinect software later switches the Kinect to another driver, the
 Kinect window notices and offers the button again.
 

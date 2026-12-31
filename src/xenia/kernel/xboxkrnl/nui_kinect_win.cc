@@ -72,6 +72,12 @@ using FrameSizeFn = int (*)(int* width, int* height);
 using ReadFn = int (*)(uint8_t* rgb, uint16_t* depth, int timeout_ms);
 using CloseFn = void (*)();
 
+// Xenia is not long-path aware, so Windows refuses any path of MAX_PATH (260)
+// characters or more: the file looks missing even though it is there.
+bool PathTooLong(const std::filesystem::path& path) {
+  return path.native().size() >= size_t(MAX_PATH);
+}
+
 void RuntimeLog(int level, const char* message) {
   std::string text(message ? message : "");
   while (!text.empty() && (text.back() == '\n' || text.back() == '\r')) {
@@ -143,6 +149,17 @@ struct KinectCamera::Impl {
     load_tried = true;
     auto path =
         xe::filesystem::GetExecutableFolder() / "kinect" / "xenia_kinect.dll";
+    if (PathTooLong(path)) {
+      XELOGW(
+          "Kinect: {} is {} characters long, Windows allows {}: move the Xenia "
+          "folder to a shorter path",
+          xe::path_to_utf8(path), path.native().size(), MAX_PATH - 1);
+      SetMessage(
+          "The path to the Xenia folder is too long for Windows. Move the "
+          "folder somewhere short, like C:\\Games\\xenia-kinect2, and start "
+          "Xenia again.");
+      return false;
+    }
     module = LoadLibraryExW(
         path.c_str(), nullptr,
         LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
@@ -997,6 +1014,16 @@ void LogKinectDevices() {
   }
 }
 
+bool XeniaFolderPathTooLong() {
+  // The longest paths Xenia opens in its folder (game patches, the kinect
+  // runtime's licence files, game saves under content\) add up to about 80
+  // characters on top of the folder itself.
+  constexpr size_t kLongestFileInFolder = 80;
+  return xe::filesystem::GetExecutableFolder().native().size() +
+             kLongestFileInFolder >=
+         size_t(MAX_PATH);
+}
+
 void LogKinectReport() {
   XELOGI("Kinect report: begin");
   using RtlGetVersionFn = LONG(WINAPI*)(OSVERSIONINFOW*);
@@ -1010,6 +1037,13 @@ void LogKinectReport() {
     }
   }
 
+  if (XeniaFolderPathTooLong()) {
+    XELOGW(
+        "Kinect report: the Xenia folder path is {} characters long, too long "
+        "for the files in it (Windows allows {} for a whole path): {}",
+        xe::filesystem::GetExecutableFolder().native().size(), MAX_PATH - 1,
+        xe::path_to_utf8(xe::filesystem::GetExecutableFolder()));
+  }
   const auto folder = xe::filesystem::GetExecutableFolder() / "kinect";
   std::error_code error;
   if (!std::filesystem::is_directory(folder, error)) {
@@ -1028,7 +1062,12 @@ void LogKinectReport() {
          {"xenia_kinect.dll", "freenect.dll", "freenect2.dll", "libusb-1.0.dll",
           "turbojpeg.dll", "vcomp140.dll", "msvcp140.dll", "vcruntime140.dll",
           "vcruntime140_1.dll"}) {
-      if (!std::filesystem::exists(folder / name, error)) {
+      if (PathTooLong(folder / name)) {
+        XELOGW(
+            "Kinect report: kinect\\{} cannot be opened: its path is {} "
+            "characters long, Windows allows {}",
+            name, (folder / name).native().size(), MAX_PATH - 1);
+      } else if (!std::filesystem::exists(folder / name, error)) {
         XELOGW("Kinect report: kinect\\{} is missing (deleted by antivirus?)",
                name);
       }

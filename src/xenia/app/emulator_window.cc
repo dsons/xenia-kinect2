@@ -287,7 +287,18 @@ void EmulatorWindow::OnEmulatorInitialized() {
   }
   // Kinect devices, drivers and settings, for problem reports. Off the UI
   // thread: listing devices and microphones can take a moment.
-  std::thread([]() { kernel::xboxkrnl::LogKinectReport(); }).detach();
+  std::thread([]() {
+    kernel::xboxkrnl::LogKinectReport();
+    if (kernel::xboxkrnl::XeniaFolderPathTooLong()) {
+      xe::ShowSimpleMessageBox(
+          xe::SimpleMessageBoxType::Warning,
+          "The path to the Xenia folder is too long for Windows, so Xenia "
+          "cannot open some of its own files (the Kinect support, game fixes "
+          "and settings).\n\n"
+          "Close Xenia, move the whole folder somewhere short, for example "
+          "C:\\Games\\xenia-kinect2, and start it again.");
+    }
+  }).detach();
   emulator_->on_kinect_ui_requested.AddListener([this]() {
     window_->app_context().CallInUIThread([this]() {
       if (kinect_dialog_) {

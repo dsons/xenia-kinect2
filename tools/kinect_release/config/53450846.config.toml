@@ -1,6 +1,8 @@
 # Rise of Nightmares (53450846): settings for Kinect play.
 
 [GPU]
+# Keep "full": these games find the player in a picture they read back from
+# the GPU. "fast" or "none" keeps the camera running but stops body tracking.
 readback_resolve = "full"
 readback_memexport = true
 texture_1d_wide_max_rows = 96

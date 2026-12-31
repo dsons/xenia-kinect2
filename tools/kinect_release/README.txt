@@ -46,7 +46,9 @@ STEP 2. Unzip this download
 
   Right-click the zip file and choose "Extract All...", then open the
   folder it makes. Put the folder somewhere easy, like Documents or your
-  Desktop. Do not run Xenia from inside the zip.
+  Desktop. Do not run Xenia from inside the zip, and do not bury the folder
+  many folders deep: Windows cannot open files whose full location is very
+  long.
 
 
 STEP 3. Plug in the Kinect
@@ -77,7 +79,8 @@ STEP 4. Start Xenia and set up the Kinect
 
   The driver is the WinUSB driver that is part of Windows, so nothing is
   downloaded. You do not need the Kinect for Windows SDK, the Kinect
-  Runtime or Zadig. (Instead of the button, you can also double-click
+  Runtime or Zadig, and it works with Windows' Memory Integrity (Core
+  isolation) switched on. (Instead of the button, you can also double-click
   "Setup-Kinect.cmd" in the kinect folder.)
 
 
@@ -186,6 +189,10 @@ Voice commands do not work
 Windows asks whether Xenia may use the network
   It should not: this build keeps games offline, and Kinect games do not need
   the network. If it does ask, click Cancel. Kinect games work either way.
+
+"The path to the Xenia folder is too long for Windows"
+  Close Xenia, move the whole folder somewhere short, for example
+  C:\Games\xenia-kinect2, and start it again.
 
 Other Kinect software stopped working
   The driver setup replaces the Kinect's usual driver. To undo it, open the
