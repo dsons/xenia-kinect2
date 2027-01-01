@@ -241,7 +241,8 @@ two game fixes (in the patches folder) are applied automatically.
                                you head to feet (see PLAYING TIPS)
 
   Not working yet:
-    Kung-Fu High Impact        starts, but does not see the player
+    Kung-Fu High Impact        starts, but did not see the player; the settings
+                               it needs are now included, not confirmed yet
 
 If you get further in one of these, or another game works, please say so at
 github.com/dsons/xenia-kinect2/issues.
